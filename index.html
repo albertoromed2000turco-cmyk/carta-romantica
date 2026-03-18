@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Para ti Mayrin, mi noviecitaa❤️</title>
+
+<meta name="theme-color" content="#ff6b9a" />
+
+<style>
+
+:root{
+--bg1:#111018;
+--bg2:#1a1024;
+--pink:#ff6b9a;
+--rose:#ff8fb3;
+--violet:#8a7bff;
+--card:#ffffff;
+--ink:#2c2333;
+}
+
+*{box-sizing:border-box}
+
+html,body{height:100%}
+
+body{
+margin:0;
+font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial;
+
+background:
+radial-gradient(1200px 800px at 70% -20%, var(--violet) 0%, transparent 60%),
+radial-gradient(900px 700px at -10% 120%, var(--rose) 0%, transparent 60%),
+linear-gradient(160deg,var(--bg1),var(--bg2));
+
+color:#fff;
+overflow-x:hidden;
+}
+
+.wrap{
+min-height:100%;
+display:grid;
+place-items:center;
+padding:28px
+}
+
+.card{
+width:min(720px,92vw);
+background:var(--card);
+color:var(--ink);
+border-radius:28px;
+box-shadow:0 20px 60px rgba(0,0,0,.35);
+position:relative;
+overflow:hidden
+}
+
+.photo{
+width:100%;
+height:auto;
+max-height:400px;
+display:block;
+object-fit:contain;
+object-position:center;
+border-bottom:2px solid var(--pink)
+}
+
+.ribbon{
+position:absolute;
+inset:0;
+pointer-events:none;
+background:conic-gradient(from 180deg at 50% 0%,rgba(255,255,255,0),rgba(255,255,255,.12) 40%,rgba(255,255,255,0) 60%)
+}
+
+header{
+padding:16px 28px;
+text-align:center;
+background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.95))
+}
+
+h1{
+margin:0;
+font-size:clamp(26px,4.2vw,40px)
+}
+
+header p{
+margin:.3rem 0 0;
+opacity:.8
+}
+
+.hero{
+position:relative;
+display:grid;
+place-items:center;
+padding:26px 22px 10px;
+background:linear-gradient(180deg,rgba(255,107,154,.18),rgba(255,107,154,.08))
+}
+
+.big-heart{
+width:130px;
+aspect-ratio:1;
+cursor:pointer;
+transition:transform .35s ease;
+filter:drop-shadow(0 10px 18px rgba(255,107,154,.45))
+}
+
+.big-heart:hover{
+transform:scale(1.06) rotate(-2deg)
+}
+
+.tap{
+font-size:14px;
+opacity:.7;
+margin-top:10px
+}
+
+.letter{
+padding:0 26px 26px;
+display:none
+}
+
+.paper{
+margin:18px auto 8px;
+background:#fff;
+border-radius:20px;
+padding:22px 20px;
+max-width:620px;
+box-shadow:0 12px 30px rgba(0,0,0,.12);
+
+background-image:
+repeating-linear-gradient(
+180deg,
+rgba(0,0,0,0) 0 22px,
+rgba(255,107,154,.12) 22px 23px
+)
+}
+
+.to{
+font-weight:700;
+color:#d42e67;
+letter-spacing:.2px
+}
+
+.type{
+min-height:72px;
+line-height:1.6;
+font-size:clamp(16px,2.5vw,18px)
+}
+
+.sig{
+margin-top:14px;
+font-style:italic;
+opacity:.75
+}
+
+.actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+justify-content:center;
+margin:8px 0 0
+}
+
+.btn{
+border:0;
+background:var(--pink);
+color:#fff;
+padding:12px 18px;
+border-radius:999px;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 8px 18px rgba(255,107,154,.45);
+transition:transform .15s ease, box-shadow .2s ease, opacity .2s
+}
+
+.btn.secondary{
+background:#f3eefc;
+color:#5a3ad6;
+box-shadow:0 8px 18px rgba(90,58,214,.25)
+}
+
+.btn:hover{
+transform:translateY(-1px)
+}
+
+.btn:active{
+transform:translateY(1px);
+box-shadow:none
+}
+
+.reasons{
+display:none;
+padding:8px 26px 28px
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:14px;
+max-width:680px;
+margin:0 auto
+}
+
+.reason{
+background:#fff;
+border-radius:18px;
+padding:14px 14px;
+box-shadow:0 10px 24px rgba(0,0,0,.08);
+min-height:96px
+}
+
+.reason b{
+color:#d42e67
+}
+
+footer{
+padding:18px 26px 26px;
+text-align:center;
+opacity:.7
+}
+
+.floaters{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden
+}
+
+.heart{
+position:absolute;
+font-size:14px;
+opacity:0;
+animation:rise linear forwards;
+filter:drop-shadow(0 6px 10px rgba(255,107,154,.35))
+}
+
+@keyframes rise{
+
+0%{
+transform:translateY(10px) scale(.8);
+opacity:0
+}
+
+10%{
+opacity:.9
+}
+
+100%{
+transform:translateY(-110vh) scale(1.4);
+opacity:0
+}
+
+}
+
+.fade-in{
+animation:fade .6s ease both
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(8px)
+}
+
+to{
+opacity:1;
+transform:none
+}
+
+}
+
+/* BOTON PROPUESTA */
+
+.proposal-area{
+text-align:center;
+padding:10px 26px 30px
+}
+
+.proposal-btn{
+background:linear-gradient(135deg,#ff6b9a,#ff3d7a);
+border:none;
+color:white;
+padding:14px 26px;
+font-size:18px;
+border-radius:999px;
+cursor:pointer;
+font-weight:bold;
+box-shadow:0 10px 25px rgba(255,107,154,.5)
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999
+}
+
+.modal-content{
+background:white;
+padding:30px;
+border-radius:24px;
+text-align:center;
+max-width:420px;
+width:90%;
+box-shadow:0 20px 50px rgba(0,0,0,.35)
+}
+.modal-content{
+background:white;
+padding:30px;
+border-radius:24px;
+text-align:center;
+max-width:420px;
+width:90%;
+box-shadow:0 20px 50px rgba(0,0,0,.35);
+color:#333;
+}
+
+.modal-content h2{
+color:#d42e67;
+margin-bottom:20px;
+}
+.modal-buttons{
+margin-top:20px;
+display:flex;
+gap:16px;
+justify-content:center
+}
+
+.yes-btn{
+background:#ff4d88;
+color:white;
+border:none;
+padding:12px 22px;
+border-radius:999px;
+cursor:pointer
+}
+
+.no-btn{
+background:#eee;
+border:none;
+padding:12px 22px;
+border-radius:999px;
+cursor:pointer
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="floaters" id="floaters"></div>
+
+<div class="wrap">
+
+<article class="card">
+
+<div class="ribbon"></div>
+
+<img class="photo" id="photo"/>
+
+<header>
+<h1 id="title">Para ti <span id="herName"></span> ✨</h1>
+<p id="dateLine"></p>
+</header>
+
+<section class="hero">
+
+<svg class="big-heart" id="openBtn" viewBox="0 0 128 128">
+<path d="M64 112
+C64 112,20 78,20 48
+C20 30,34 18,48 18
+C56 18,62 22,64 28
+C66 22,72 18,80 18
+C94 18,108 30,108 48
+C108 78,64 112,64 112Z" fill="currentColor"/>
+</svg>
+
+<div class="tap">Toca el corazón para abrir la carta</div>
+
+</section>
+
+<section class="letter" id="letter">
+
+<div class="paper fade-in">
+
+<div class="to">Para: <span id="toName"></span></div>
+
+<p class="type" id="type"></p>
+
+<div class="sig">
+Con cariño, <span id="fromName"></span> 💫
+</div>
+
+<div class="actions">
+
+<button class="btn" id="reasonsBtn">
+10 cosas por el cual me encantas
+</button>
+
+<button class="btn secondary" id="againBtn">
+Releer ✨
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="reasons" id="reasons">
+<div class="grid" id="reasonsGrid"></div>
+</section>
+
+<div class="proposal-area">
+
+<button class="proposal-btn" id="proposalBtn">
+Tengo una pregunta para ti 💌
+</button>
+
+</div>
+
+<footer>
+Hecho con 💖 por <span id="fromNameFoot"></span>
+</footer>
+
+</article>
+</div>
+
+<div class="modal" id="proposalModal">
+
+<div class="modal-content">
+
+<h2>💖 ¿Te gustaría volver a ser mi novia formalmente? 💖</h2>
+
+<div class="modal-buttons">
+
+<button class="yes-btn" id="yesBtn">
+Sí 💘
+</button>
+
+<button class="no-btn" id="noBtn">
+No
+</button>
+
+</div>
+
+<p id="responseMsg"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const HER_NAME="Mayrin, mi noviecitaa";
+const YOUR_NAME="Alberto";
+const PHOTO_URL="https://i.imgur.com/AP0Rnlz.jpeg";
+
+const OPENING_LINES=[
+`Hola, ${HER_NAME}…`,
+"Escribí esto para decirte algo simple y enorme:",
+"Se que no es mucho, pero espero y te guste mi pequeño detalle.",
+"Me encantas demasiado.",
+"Me gusta tu forma de ver el mundo.",
+"Eres la persona que sin querer se convitió en mi todo.",
+"Nunca te vayas de mi lado, me pondria trizte sinceramente.",
+"Te quiero mucho mi bebé hermosaaaaaaa."
+];
+
+const TEN_REASONS=[
+"Me gusta tu honestidad ante todo.",
+"Me gusta que me cuentes todo, aunque digas que hablas mucho.",
+"Me haces reír, al grado de olvidarme de los problemas.",
+"Me gustan tus belloos ojooos, y la forma en que me miras.",
+"Me gusta estar contigo ya que puedo ser quien soy sin problema.",
+"Me gusta tu buena vibraaa.",
+"Me gusta que cuando hablamos se sienta tan chido que podemos hasta bromear.",
+"Me gusta cuando recuestas tu cabeza con la mia y me susurras al oido cosas lindas.",
+"Me gusta  como besas mi mejilla espontaneamente.",
+"Y más que nadaaa me gusta poder verte fijamente y suspirar para después abrazarte y besarte ."
+];
+
+const $=(s)=>document.querySelector(s);
+
+const el={
+openBtn:$('#openBtn'),
+letter:$('#letter'),
+type:$('#type'),
+toName:$('#toName'),
+fromName:$('#fromName'),
+fromNameFoot:$('#fromNameFoot'),
+reasonsBtn:$('#reasonsBtn'),
+againBtn:$('#againBtn'),
+reasons:$('#reasons'),
+reasonsGrid:$('#reasonsGrid'),
+floaters:$('#floaters'),
+photo:$('#photo'),
+bgMusic:$('#bgMusic')
+};
+
+function heartEmoji(){
+const set=['💖','💘','💗','💞','💓','💝','💟'];
+return set[Math.floor(Math.random()*set.length)];
+}
+
+function spawnHearts(n=20){
+
+for(let i=0;i<n;i++){
+
+const h=document.createElement('div');
+
+h.className='heart';
+
+h.textContent=heartEmoji();
+
+h.style.left=Math.random()*100+'vw';
+
+h.style.bottom='-10vh';
+
+h.style.animationDuration=4+Math.random()*3+'s';
+
+el.floaters.appendChild(h);
+
+setTimeout(()=>h.remove(),7000);
+
+}
+
+}
+
+function showLetter(){
+
+el.letter.style.display='block';
+
+spawnHearts(22);
+
+el.bgMusic.volume=0.4;
+
+el.bgMusic.play();
+
+typeLines(OPENING_LINES,el.type);
+
+}
+
+function typeLines(lines,target){
+
+target.textContent='';
+
+let i=0;
+
+function next(){
+
+if(i<lines.length){
+
+target.textContent+=lines[i]+"\n";
+
+i++;
+
+setTimeout(next,900);
+
+}
+
+}
+
+next();
+
+}
+
+function fillReasons(){
+
+if(el.reasonsGrid.childElementCount)return;
+
+TEN_REASONS.forEach((txt,i)=>{
+
+const a=document.createElement('article');
+
+a.className='reason';
+
+a.innerHTML=`<b>#${i+1}</b> ${txt}`;
+
+el.reasonsGrid.appendChild(a);
+
+});
+
+}
+
+el.toName.textContent=HER_NAME;
+el.fromName.textContent=YOUR_NAME;
+el.fromNameFoot.textContent=YOUR_NAME;
+el.photo.src=PHOTO_URL;
+
+el.openBtn.onclick=showLetter;
+
+el.reasonsBtn.onclick=()=>{
+el.reasons.style.display='block';
+fillReasons();
+spawnHearts(12);
+};
+
+el.againBtn.onclick=()=>{
+typeLines(OPENING_LINES,el.type);
+};
+
+const proposalBtn=document.getElementById("proposalBtn");
+const proposalModal=document.getElementById("proposalModal");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const responseMsg=document.getElementById("responseMsg");
+
+proposalBtn.onclick=()=>{
+proposalModal.style.display="flex";
+spawnHearts(10);
+};
+
+yesBtn.onclick=()=>{
+responseMsg.innerHTML="💖 Sabía que dirías que sí 💖";
+spawnHearts(40);
+};
+
+noBtn.onmouseover=()=>{
+const x=Math.random()*200-100;
+const y=Math.random()*200-100;
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+};
+
+proposalModal.onclick=(e)=>{
+if(e.target===proposalModal){
+proposalModal.style.display="none";
+}
+};
+
+</script>
+
+</body>
+</html>
